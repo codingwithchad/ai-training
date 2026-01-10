@@ -1,0 +1,83 @@
+WEEK 1 — FOUNDATIONS
+Day 1: Read Wei et al. (2022) CoT paper (Sections 1–3)
+Day 2: Read Wei et al. experiments; list when CoT helps/fails
+Day 3: Read Kojima et al. (2022) Zero-Shot Reasoners
+Day 4: Implement Direct vs Zero-Shot CoT on simple logic problem
+Weekly Artifact: Direct vs CoT comparison + written summary
+
+WEEK 2 — EMERGENCE & SCALE
+Day 5: Read Wei et al. model scale analysis
+Day 6: Read Kaplan et al. Scaling Laws (selected sections)
+Day 7: Watch talk on emergent abilities in LLMs
+Day 8: Test same prompt across different model sizes
+Weekly Artifact: Essay + experiment on why CoT requires scale
+
+WEEK 3 — DECOMPOSITION VS CoT
+Day 9: Read Nye et al. “Show Your Work”
+Day 10: Read Least-to-Most Prompting (Zhou et al.)
+Day 11: Implement CoT vs Least-to-Most on multi-step problem
+Day 12: Analyze when decomposition beats CoT
+Weekly Artifact: Benchmark + analysis write-up
+
+WEEK 4 — SELF-CONSISTENCY
+Day 13: Read Wang et al. (2022) Self-Consistency paper
+Day 14: Explain why greedy decoding fails
+Day 15: Sample multiple CoTs and vote on answers
+Day 16: Compare accuracy vs variance
+Weekly Artifact: Notebook demonstrating self-consistency gains
+
+WEEK 5 — FAITHFULNESS & INTERPRETABILITY
+Day 17: Read Turpin et al. “Models Don’t Always Say What They Think”
+Day 18: Read Jacovi & Goldberg on faithful explanations
+Day 19: Create misleading-but-correct CoT examples
+Day 20: Reflect on explanation vs reasoning
+Weekly Artifact: Essay “When Chain-of-Thought Lies”
+
+WEEK 6 — HIDDEN CHAIN-OF-THOUGHT
+Day 21: Read blogs/papers on hidden CoT and safety
+Day 22: Prompt model to reason internally only
+Day 23: Compare visible vs hidden CoT accuracy
+Day 24: Analyze transparency vs safety tradeoffs
+Weekly Artifact: Hidden vs visible CoT comparison report
+
+WEEK 7 — CoT + TOOLS (ReAct)
+Day 25: Read ReAct paper (Yao et al.)
+Day 26: Implement simple ReAct loop
+Day 27: Compare CoT-only vs ReAct performance
+Day 28: Analyze how tools change reasoning
+Weekly Artifact: Mini agent with reasoning traces
+
+WEEK 8 — EVALUATION & BENCHMARKS
+Day 29: Read GSM8K paper
+Day 30: Design your own reasoning benchmark
+Day 31: Run Direct, CoT, and Least-to-Most prompts
+Day 32: Categorize failure modes
+Weekly Artifact: Custom benchmark + evaluation report
+
+WEEK 9 — PROCESS SUPERVISION
+Day 33: Read OpenAI/DeepMind blogs on process supervision
+Day 34: Explain outcome vs process supervision
+Day 35: Manually score reasoning steps
+Day 36: Reflect on future of reasoning training
+Weekly Artifact: Process-supervision analysis write-up
+
+WEEK 10 — FAILURE MODES
+Day 37: Create adversarial reasoning prompts
+Day 38: Analyze overconfidence and hallucinations
+Day 39: Improve prompts to mitigate failures
+Day 40: Document when CoT hurts performance
+Weekly Artifact: Failure mode taxonomy
+
+WEEK 11 — ORIGINAL METHOD
+Day 41: Design your own CoT variant
+Day 42: Implement and test it
+Day 43: Compare against baselines
+Day 44: Write experimental results
+Weekly Artifact: Original prompting method + evaluation
+
+WEEK 12 — CAPSTONE
+Day 45: Select strongest experiment
+Day 46: Clean code and documentation
+Day 47: Write public-facing explanation
+Day 48: Finalize portfolio
+Final Artifact: Complete Chain-of-Thought portfolio

@@ -1,51 +1,79 @@
+"""
+Week 1 Assignment: Zero-Shot vs Chain-of-Thought Prompting
+
+This script compares:
+1. Direct Answer (Zero-Shot)
+2. Zero-Shot Chain-of-Thought ("Let's think step by step")
+
+Using the same logic puzzle and the same LLM.
+"""
+
 import os
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
-from langchain.prompts import FewShotPromptTemplate, PromptTemplate
+from langchain.prompts import PromptTemplate
 
+# --------------------------------------------------
+# Environment Setup
+# --------------------------------------------------
+
+# Load environment variables from .env
 load_dotenv()
-
-# 1. Define the format for our examples
-example_formatter = PromptTemplate(
-    input_variables=["bug", "reasoning", "fix"],
-    template="Bug: {bug}\nReasoning: {reasoning}\nFix: {fix}"
+the_model = os.getenv("MODEL")
+# Initialize Anthropic LLM
+llm = ChatAnthropic(
+    model=the_model,
+    temperature=0
 )
 
-# 2. Provide the 'Few-Shot' Exemplars (Wei et al. Method)
-examples = [
-    {
-        "bug": "List keeps growing across function calls: def add(item, L=[]): L.append(item)",
-        "reasoning": "In Python, default arguments are evaluated only once at definition time. The empty list [] is persistent across calls, causing data to 'leak' between executions.",
-        "fix": "Use L=None as the default, and initialize L = [] inside the function."
-    },
-    {
-        "bug": "Integer comparison failing: if x is 10: (when x is 10.0)",
-        "reasoning": "The 'is' operator checks for identity (memory address), not equality. While small integers might be 'interned' by Python, floats and ints are different objects.",
-        "fix": "Use '==' for value comparison instead of 'is'."
-    }
-]
+# --------------------------------------------------
+# Logic Puzzle (Classic Cognitive Reflection Test)
+# --------------------------------------------------
 
-# 3. Create the Few-Shot Prompt Template
-few_shot_prompt = FewShotPromptTemplate(
-    examples=examples,
-    example_prompt=example_formatter,
-    prefix="You are an Elite AI Debugger. Use Chain-of-Thought to analyze bugs based on these examples:",
-    suffix="Bug: {input_bug}\nReasoning:",
-    input_variables=["input_bug"]
-)
-
-# 4. Execute with the 'Broken' Code
-llm = ChatAnthropic(model="claude-3-5-sonnet-20241022", temperature=0)
-chain = few_shot_prompt | llm
-
-# A complex 'bug' for the model to solve
-target_bug = """
-for i in range(5):
-    funcs = []
-    funcs.append(lambda: i)
-print([f() for f in funcs]) 
-# User expects [0, 1, 2, 3, 4] but gets [4, 4, 4, 4, 4]
+question = """
+A bat and a ball cost $1.10 in total.
+The bat costs $1.00 more than the ball.
+How much does the ball cost?
 """
 
-response = chain.invoke({"input_bug": target_bug})
-print(response.content)
+# --------------------------------------------------
+# Prompt 1: Direct Answer (Zero-Shot)
+# --------------------------------------------------
+
+direct_prompt = PromptTemplate(
+    input_variables=["question"],
+    template="Question:\n{question}\nAnswer:"
+)
+
+# --------------------------------------------------
+# Prompt 2: Chain-of-Thought (Zero-Shot CoT)
+# --------------------------------------------------
+
+cot_prompt = PromptTemplate(
+    input_variables=["question"],
+    template="Question:\n{question}\nLet's think step by step."
+)
+
+# --------------------------------------------------
+# Execute Both Prompts
+# --------------------------------------------------
+
+direct_chain = direct_prompt | llm
+cot_chain = cot_prompt | llm
+
+direct_response = direct_chain.invoke({"question": question})
+cot_response = cot_chain.invoke({"question": question})
+
+# --------------------------------------------------
+# Output Comparison
+# --------------------------------------------------
+
+print("=" * 60)
+print("ZERO-SHOT (DIRECT ANSWER)")
+print("=" * 60)
+print(direct_response.content)
+
+print("\n" + "=" * 60)
+print("ZERO-SHOT CHAIN-OF-THOUGHT")
+print("=" * 60)
+print(cot_response.content)
